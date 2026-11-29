@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЕНТ: История Казахстана — Подготовка</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Login Modal */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+
+    .login-card h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .login-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus { border-color: var(--accent); }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    main { padding: 24px 0 60px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active, .pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .stats-strip {
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    .badge.medieval { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+    .badge.period { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+
+    .card-time { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .card h3 { font-size: 1.08rem; }
+
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .card li strong { color: var(--text); }
+
+    /* Flashcards */
+    .flash-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+
+    .flash-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      min-height: 250px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 18px;
+    }
+
+    .flashcard:hover { border-color: var(--accent); }
+
+    .flash-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .flash-main { font-size: 1.45rem; font-weight: 800; margin-bottom: 10px; }
+    .flash-sub { font-size: 0.92rem; color: var(--muted); }
+
+    .flash-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-full { width: 100%; padding: 12px; }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: rgba(34, 197, 94, 0.2); color: var(--success); border: 1px solid var(--success); }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    /* Quiz */
+    .quiz-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+    .q-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
+    .opt-btn.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.18); }
+    .opt-btn.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.18); }
+
+    .opt-letter { font-weight: 800; color: var(--accent); min-width: 22px; }
+
+    .result-score { text-align: center; padding: 20px 0; }
+    .score-num { font-size: 2.5rem; font-weight: 900; color: var(--accent); }
+
+    .send-status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .send-status.sending { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .send-status.ok { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+    .send-status.err { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+    .review-list { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+
+    .review-item.ok { border-left: 4px solid var(--success); }
+    .review-item.bad { border-left: 4px solid var(--danger); }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .flash-main { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЭКРАН РЕГИСТРАЦИИ УЧЕНИКА -->
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <h1>ЕНТ: История Казахстана</h1>
+      <p>Укажи фамилию, имя и класс. После завершения теста результат автоматически отправится учителю.</p>
+      <div class="form-group">
+        <label for="studentName">Фамилия и Имя</label>
+        <input type="text" id="studentName" class="input" placeholder="Например: Ерхатулы Султан" required />
+      </div>
+      <div class="form-group">
+        <label for="studentClass">Класс</label>
+        <select id="studentClass" class="select" required>
+          <option value="" disabled selected>Выбери класс...</option>
+          <option value="10А">10А</option>
+          <option value="10Б">10Б</option>
+          <option value="10В">10В</option>
+          <option value="11А">11А</option>
+          <option value="11Б">11Б</option>
+          <option value="11В">11В</option>
+          <option value="9А">9А</option>
+          <option value="9Б">9Б</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Войти и начать</button>
+    </form>
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <div class="logo">
+        ЕНТ ИСТОРИЯ КЗ
+        <span class="student-badge" id="studentBadge" title="Нажми, чтобы сменить ученика">Гость</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="theory">Конспект</button>
+        <button class="tab-btn" data-tab="dates">Тренажёр дат</button>
+        <button class="tab-btn" data-tab="quiz">Тест ЕНТ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: THEORY -->
+    <section id="theory" class="section active">
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по имени, дате, городу, термину..." />
+        <div class="filter-group" id="periodFilters">
+          <button class="pill active" data-period="all">Все разделы</button>
+          <button class="pill" data-period="period">Периодизация</button>
+          <button class="pill" data-period="ancient">Древний мир</button>
+          <button class="pill" data-period="medieval">Средневековье</button>
+        </div>
+      </div>
+      <div class="stats-strip" id="theoryStats"></div>
+      <div class="grid" id="theoryGrid"></div>
+    </section>
+
+    <!-- TAB 2: DATES FLASHCARDS -->
+    <section id="dates" class="section">
+      <div class="flash-wrap">
+        <div class="flash-top">
+          <span id="flashCounter">Карточка 1 из 39</span>
+          <span id="flashLearned">Изучено: 0</span>
+        </div>
+        <div class="flashcard" id="flashcard">
+          <div class="flash-label" id="flashSideLabel">ДАТА / ПЕРИОД (нажми, чтобы перевернуть)</div>
+          <div class="flash-main" id="flashMain"></div>
+          <div class="flash-sub" id="flashSub"></div>
+        </div>
+        <div class="flash-actions">
+          <button class="btn btn-ghost" id="prevCard">← Назад</button>
+          <button class="btn btn-danger" id="markRepeat">Повторить</button>
+          <button class="btn btn-success" id="markKnown">Знаю ✓</button>
+          <button class="btn btn-ghost" id="nextCard">Вперёд →</button>
+          <button class="btn btn-ghost" id="shuffleCards">Перемешать</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="quiz" class="section">
+      <div class="quiz-box" id="quizSetup">
+        <h2>Настройка теста ЕНТ</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-top: 4px;">По завершении отчёт автоматически уходит учителю.</p>
+        <div class="setup-grid">
+          <div class="form-group">
+            <label>Раздел</label>
+            <select id="quizTopic" class="select">
+              <option value="all">Все темы (Древний мир + Средневековье)</option>
+              <option value="ancient">Древний мир</option>
+              <option value="medieval">Средневековье</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Количество вопросов</label>
+            <select id="quizCount" class="select">
+              <option value="15">15 вопросов</option>
+              <option value="25">25 вопросов</option>
+              <option value="40" selected>40 вопросов (все)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Режим проверки</label>
+            <select id="quizMode" class="select">
+              <option value="exam">Экзамен ЕНТ (результат в конце)</option>
+              <option value="instant">Тренировка (ответ сразу)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="startQuizBtn">Начать тест</button>
+      </div>
+
+      <div class="quiz-box" id="quizActive" style="display: none;">
+        <div class="quiz-header">
+          <strong id="qProgressText">Вопрос 1 / 15</strong>
+          <span id="qTopicTag" class="badge">Древний мир</span>
+          <span id="qTimer" style="font-weight: 700; color: var(--warn);">00:00</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="qProgressFill"></div></div>
+        <div class="q-title" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-ghost" id="quitQuizBtn">Завершить досрочно</button>
+          <button class="btn btn-primary" id="nextQBtn" disabled>Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="quizResult" style="display: none;"></div>
+    </section>
+  </main>
+
+  <script>
+    const CONFIG = {
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwcRIQs8ieXUSqMWZRbWVEyhGD-DDr7WTu-24hGUDpEP_VLQjIqvPVyvpAcyK50LAB1/exec"
+    };
+
+    // --- STUDENT AUTH ---
+    let currentStudent = JSON.parse(localStorage.getItem("ent_student") || "null");
+    const loginOverlay = document.getElementById("loginOverlay");
+    const studentBadge = document.getElementById("studentBadge");
+
+    function updateAuthUI() {
+      if (currentStudent && currentStudent.name && currentStudent.grade) {
+        loginOverlay.style.display = "none";
+        studentBadge.textContent = `${currentStudent.name} (${currentStudent.grade}) ✎`;
+      } else {
+        loginOverlay.style.display = "flex";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const grade = document.getElementById("studentClass").value;
+      if (!name || !grade) return;
+      currentStudent = { name, grade };
+      localStorage.setItem("ent_student", JSON.stringify(currentStudent));
+      updateAuthUI();
+    });
+
+    studentBadge.addEventListener("click", () => {
+      if (currentStudent) {
+        document.getElementById("studentName").value = currentStudent.name;
+        document.getElementById("studentClass").value = currentStudent.grade;
+      }
+      loginOverlay.style.display = "flex";
+    });
+
+    updateAuthUI();
+
+    // --- DATA ---
+    const THEORY_DATA = [
+      {
+        title: "Периодизация истории Казахстана",
+        period: "period",
+        periodName: "Периодизация",
+        time: "2,6 млн до н.э. – н.в.",
+        points: [
+          "<strong>Древний мир (2,6 млн до н.э. – V в. н.э.):</strong> эпоха камня (2,6 млн – 3 тыс. до н.э.), эпоха бронзы (3–2 тыс. до н.э.), эпоха железа (VII в. до н.э. – V в. н.э.).",
+          "<strong>Средневековье (VI–XVII вв.):</strong> раннее / тюркское (VI–XIII вв.), развитое / монгольское (XIII–XV вв.), позднее / казахское (XV–XVII вв.).",
+          "<strong>Новое время:</strong> начало XVIII в. – конец XIX в.",
+          "<strong>Новейшее время:</strong> 1900 г. – н.в. (делится на 1900–1945 гг. и 1945 г. – н.в.)."
+        ]
+      },
+      {
+        title: "Эпоха камня и Энеолит",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "2,6 млн – 2 тыс. до н.э.",
+        points: [
+          "<strong>Палеолит (2,6 млн – 12 тыс. до н.э.):</strong> ранний (2,6 млн – 140 тыс.), средний (140–40 тыс.), поздний (40–12 тыс. до н.э.). Ледниковый период: 100–12 тыс. до н.э.; вымирание мамонтов — 12 тыс. до н.э.",
+          "<strong>Виды людей:</strong> человек умелый / австралопитек (2,6 млн до н.э.), прямоходящий / питекантроп, неандерталец (1 млн до н.э.), человек разумный / кроманьонец (40 тыс. до н.э.).",
+          "<strong>Мезолит (12–5 тыс. до н.э.):</strong> изобретены лук, стрелы, бумеранг, появились микролиты (1–2 см).",
+          "<strong>Неолит (5–3 тыс. до н.э.):</strong> неолитическая революция (переход от присваивающего хозяйства к производящему), «эпоха глиняных горшков». Первое одомашненное животное — собака, в Казахстане — лошадь.",
+          "<strong>Энеолит (3–2 тыс. до н.э.):</strong> медно-каменный век; первый металл, освоенный человеком, — медь."
+        ]
+      },
+      {
+        title: "Ботайская культура",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "3700–3100 гг. до н.э. (Энеолит)",
+        points: [
+          "<strong>Территория и открытие:</strong> Северный Казахстан (р. Иманбурлык, Айыртауский р-н СКО; реки Тобол, Убаган, Тургай, Чаглинка). Первооткрыватель — археолог <strong>Виктор Зайберт</strong>.",
+          "<strong>Главное достижение:</strong> первые коневоды Евразии, впервые в мире одомашнили лошадь (свыше 70 тыс. костей лошадей), изобрели сбрую и кумыс.",
+          "<strong>Жилища и быт:</strong> площадь поселения ~15 га, раскопано 158–250 полуземлянок шатрово-купольной архитектуры, соединённых подземными переходами."
+        ]
+      },
+      {
+        title: "Андроновская культура",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "XVIII–VIII вв. до н.э. (Бронза)",
+        points: [
+          "<strong>Общие данные:</strong> название от д. Андроново близ Ачинска (1914 г.). От Урала до Енисея. Антропологический тип — европеоидный, языковая группа — индоиранская.",
+          "<strong>Исследователи и памятники:</strong> А. Х. Маргулан, К. В. Сальников (этапы: федоровский, алакульский, замараевский). Памятники: <strong>Аркаим</strong> («Страна городов»), Петровка, Боголюбово, Тасты-Булак.",
+          "<strong>Хозяйство и ремёсла:</strong> пастушеское скотоводство и пойменное земледелие, колесницы, ручная лепка керамики. Центры добычи руды: Жезказган, Зыряновск, Нарым, Калба.",
+          "<strong>Обряды и искусство:</strong> курганы с каменными оградами, скорченная поза умершего, ингумация и кремация, культ Огня и Солнца. Петроглифы: <strong>Тамгалы, Ешкиольмес, Саймалы-Таш</strong>."
+        ]
+      },
+      {
+        title: "Бегазы-Дандыбаевская культура",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "XII–VIII вв. до н.э. (Поздняя бронза)",
+        points: [
+          "<strong>География и исследователь:</strong> Центральный Казахстан (Сарыарка), могильники Бегазы, Дандыбай, Аксу-Аюлы, Сангру, Бугулы. Открыл и исследовал <strong>А. Х. Маргулан</strong>.",
+          "<strong>Архитектура и обряд:</strong> крупные мавзолеи знати из массивных каменных плит («степные пирамиды»). Погребение в вытянутом положении.",
+          "<strong>Экономика:</strong> переход к отгонному и кочевому скотоводству, рост доли лошадей и овец (тебеневка), имущественное расслоение, валиковая керамика."
+        ]
+      },
+      {
+        title: "Саки: расселение, общество и войны",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "VII–III вв. до н.э.",
+        points: [
+          "<strong>Источники и названия:</strong> Бехистунская надпись («могучие мужи»), Геродот («азиатские скифы»), «Авеста» («туры на быстрых конях»), персы — «сака», китайцы — «сэ».",
+          "<strong>Группы саков:</strong> <strong>тиграхауда</strong> (Жетысу, Тянь-Шань), <strong>хаомаварга</strong> (Сырдарья, Мургаб), <strong>парадарайа</strong> (Приаралье).",
+          "<strong>Общество и культура:</strong> военная демократия, равноправие полов, 3 группы по цветам одежды (жрецы — белый, воины — красный, общинники — жёлтый/синий). Учёный <strong>Анахарсис</strong>, «звериный стиль», шубат, городище Чирик-Рабат.",
+          "<strong>Войны:</strong> 670 г. до н.э. — гибель Ишпакая; <strong>530 г. до н.э.</strong> — победа Томирис над Киром II (сын Спаргапис); <strong>519 г. до н.э.</strong> — поход Дария I (подвиг Ширака); 490 г. до н.э. — Марафонская битва; <strong>330 г. до н.э.</strong> — сопротивление Александру Македонскому (Спитамен, Александрия Эсхата)."
+        ]
+      },
+      {
+        title: "Сакские курганы и Тасмолинская культура",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "VIII–III вв. до н.э.",
+        points: [
+          "<strong>Иссыкский курган (V–IV вв. до н.э.):</strong> Алматинская обл., Кемаль Акишев (1969–1970). «Золотой человек» (>4000 бляшек) и серебряная чаша с 26 знаками.",
+          "<strong>Бесшатырский курган (V–IV вв. до н.э.):</strong> долина р. Или, К. Акишев. 31 «царский» курган, склепы из тянь-шаньской ели.",
+          "<strong>Шиликтинский курган (VIII–VII вв. до н.э.):</strong> ВКО (Зайсан), С. Черников и А. Толеубаев. 4303 золотых изделия; в 2003 г. найден третий «Золотой человек».",
+          "<strong>Берельский курган (IV–III вв. до н.э.):</strong> Катон-Карагай, В. Радлов и З. Самашев. В кургане №11 благодаря вечной мерзлоте сохранились мумия вождя и 13 рыжих коней.",
+          "<strong>Тасмолинская культура (VII–III вв. до н.э.):</strong> Центральный Казахстан, А. Маргулан. «Курганы с усами» (ориентированы на восток)."
+        ]
+      },
+      {
+        title: "Сарматы, Уйсуни, Гунны и Кангюи",
+        period: "ancient",
+        periodName: "Древний мир",
+        time: "III в. до н.э. – IV в. н.э.",
+        points: [
+          "<strong>Сарматы:</strong> Западный Казахстан (между Едилем и Жайыком). Каспий называли Гирканским морем; курган жриц Бесоба; легенда об амазонках; скифский язык.",
+          "<strong>Уйсуни:</strong> Семиречье, столица <strong>Чигучен</strong>, титул правителя <strong>гуньмо (кунби)</strong>. Источник — Сыма Цянь. Каргалинская диадема; реконструкция М. Герасимова.",
+          "<strong>Гунны:</strong> <strong>209 г. до н.э.</strong> — Модэ основал державу («легенда о земле», 300 тыс. войско, 24 тумена, титул шаньюй). 165 г. до н.э. — распад. 357 г. — Великое переселение народов. <strong>Аттила (434–453)</strong> — «Бич божий».",
+          "<strong>Кангюи:</strong> Южный Казахстан (Сырдарья), столица <strong>Битянь</strong>, правители — ханы. Источники: китайские и «Авеста». Были письменность, законы, библиотека и 20 городов."
+        ]
+      },
+      {
+        title: "Тюркский, Западно- и Восточно-Тюркский каганаты",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "552–744 гг.",
+        points: [
+          "<strong>Тюркский каганат (552–603):</strong> этноним «тюрк» впервые в 542 г.; союз с Китаем в 545 г. В <strong>552 г. Бумын</strong> разгромил жужаней (Анагуй) и принял титул Елхан. Расцвет при Мукан-кагане (553–572), левым/западным крылом правил Истеми. В 568 г. обмен послами с Византией (Маниах и Земарх). Столица — <strong>Суяб</strong>, род — Ашина. Распад в 603 г.",
+          "<strong>Западно-Тюркский каганат (603–704):</strong> основатель <strong>Тардуш</strong>. «Он ок будун» («10 стрел»: дулу и нушеби). Усиление при Шегу и Тон-ябгу. Столицы: Суяб и Минбулак. Судьи — буйруки и тарханы.",
+          "<strong>Восточно-Тюркский каганат (682–744):</strong> основатель Ельтерис; расцвет при <strong>Бильге-кагане и Кюльтегине</strong> (716–731), Орхоно-Енисейские памятники."
+        ]
+      },
+      {
+        title: "Тюргешский и Карлукский каганаты",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "704–940 гг.",
+        points: [
+          "<strong>Тюргешский каганат (704–756):</strong> Семиречье, основатель <strong>Учлик</strong>, столица Суяб, 20 областей по 7 тыс. воинов. При <strong>Сулу-кагане (715–738)</strong> отражал атаки арабов, китайцев и карлуков («бодливый»). В <strong>751 г. — Атлахская битва</strong>.",
+          "<strong>Карлукский каганат (756–940):</strong> Семиречье, столица Суяб, племя — булак, титул — ябгу. В 940 г. разгромлены Караханидами."
+        ]
+      },
+      {
+        title: "Огузское государство и Кимакский каганат",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "Кон. IX – сер. XI в.",
+        points: [
+          "<strong>Огузское государство:</strong> Сырдарья, столица <strong>Янгикент</strong>, правитель — ябгу, военачальник — сюбаши, наследник — инал, воспитатель — атабек, советники — кул-еркины. Союзы с Русью: 965 г. (против хазар), 985 г. с Владимиром (против булгар). 24 племени (Махмуд Кашгари).",
+          "<strong>Кимакский каганат:</strong> столица <strong>Имакия</strong>, вожди — шад-тутук. Аль-Идриси писал о 16 городах и тюркской письменности. Главное племя — кыпчаки."
+        ]
+      },
+      {
+        title: "Караханиды, Каракитаи и Кыпчаки",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "942 г. – XIII в.",
+        points: [
+          "<strong>Караханиды (942–1212):</strong> основатель Сатук Богра-хан. Столицы: Баласагун (восток) и Самарканд (запад). В <strong>960 г.</strong> Муса объявил ислам гос. религией. Военный надел — <strong>икта</strong>.",
+          "<strong>Каракитаи / кидани (1128–1212):</strong> основатель Елюй Даши, титул — гурхан. Катуанская битва. Хорезм платил дань 3000 динаров.",
+          "<strong>Кыпчаки (XI–XIII вв.):</strong> Дешт-и-Кыпчак (от Алтая до Дуная). Титул — хан, столицы — <strong>Сыгнак</strong> и <strong>Сарайчик</strong>, племя — елбори. В Европе — команы, на Руси — половцы. Словарь «Кодекс Куманикус»."
+        ]
+      },
+      {
+        title: "Монгольская империя и Золотая Орда",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "1206–1395 гг.",
+        points: [
+          "<strong>Монгольская империя:</strong> Тэмучин в <strong>1206 г.</strong> провозглашён Чингисханом. Законы «Великая Яса», столица Каракорум. 1218–1219 гг. — <strong>Отрарская катастрофа</strong>. 4 улуса: Джучи, Чагатая, Угедея, Толе.",
+          "<strong>Золотая Орда (1227–1393):</strong> основатель <strong>Бату</strong> (поход 1236–1242 гг. с Субэдэем). Столицы: Сарай-Бату и Сарай-Берке, военачальник — беклербек.",
+          "<strong>Правители ЗО:</strong> Берке-хан (первым принял ислам, союз с Бейбарсом), Менгу-Тимур (чеканка монет), <strong>Узбек-хан</strong> (ислам — гос. религия), расцвет при Узбеке и Джанибеке (1312–1359). Токтамыш (1380 г.). Разгромлена Амиром Тимуром в <strong>1395 г.</strong>"
+        ]
+      },
+      {
+        title: "Ак Орда, Могулистан, Ногайская Орда, Сибирское и Абулхаирово ханства",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "XIII – нач. XVI в.",
+        points: [
+          "<strong>Ак Орда (сер. XIII – нач. XV в.):</strong> потомки Орда-Ежена, столица <strong>Сыгнак</strong>. Урус-хан, Токтамыш, Барак-хан (1428 г.). Предшественница Казахского ханства.",
+          "<strong>Могулистан (сер. XIV – нач. XVI в.):</strong> столица <strong>Алмалык</strong>, племя — дулат, основатель Эмир Пулачи, первый хан Тоглук-Тимур. 1365 г. — Батпакская битва. Есен-Буга помог Керею и Жанибеку. «Тарих-и-Рашиди» М. Х. Дулати.",
+          "<strong>Государство Амира Тимура (1370–1405):</strong> Мавераннахр, племя барлас. Разгромил Золотую Орду (1395 г.), построил мавзолей Х. А. Ясауи в Туркестане, умер в Отраре в 1405 г.",
+          "<strong>Ногайская Орда и Сибирское ханство:</strong> Ногайская Орда (Едыге, племя мангыт). Сибирское ханство (столица Чинги-Тура / Тюмень; Ибак, Тайбуга, Кучум).",
+          "<strong>Ханство Абулхаира (1428–1468):</strong> «Улус узбеков», столица Сыгнак. Откочевка Керея и Жанибека в Жетысу."
+        ]
+      },
+      {
+        title: "Казахское ханство: Касым, Хакназар, Тауекель",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "1511–1598 гг.",
+        points: [
+          "<strong>Касым-хан (1511–1518/1523):</strong> население 1 млн, войско 300 тыс. Законы <strong>«Светлый путь Касым-хана»</strong> (5 глав). Умер в Сарайчике. После него — «Смутное время» (1518–1538).",
+          "<strong>Хакназар-хан (1538–1580):</strong> объединил ханство, присоединил Ногайскую орду, союз с Абдаллахом, связи с Иваном Грозным. Убит людьми Баба-султана.",
+          "<strong>Тауекель-хан (1582–1598):</strong> правил после Шигай-хана. В 1582 г. разгромил Баба-султана; в 1594 г. послы в Москву за огнестрельным оружием; в 1598 г. взял Ташкент и Самарканд, умер под Бухарой."
+        ]
+      },
+      {
+        title: "Казахское ханство: Есим, Джангир и Тауке-хан",
+        period: "medieval",
+        periodName: "Средневековье",
+        time: "1598–1715 гг.",
+        points: [
+          "<strong>Есим-хан (1598–1628):</strong> столица <strong>Туркестан</strong>, «Старые законы Есим-хана», завершил борьбу за Сырдарью. Подавил мятеж Турсын-хана («Катаганское побоище», 1627 г.).",
+          "<strong>Джангир-хан (1628–1652):</strong> Салкам-Джангир. В <strong>1643 г. в Орбулакской битве</strong> с 600 воинами остановил 50 тыс. джунгар (с тыла ударил Жалантос-батыр с 20 тыс. воинов).",
+          "<strong>Тауке-хан (1680–1715):</strong> «Золотой век». 3 жуза и бии: <strong>Толе-би</strong> (Старший), <strong>Казыбек-би</strong> (Средний), <strong>Айтеке-би</strong> (Младший). Законы <strong>«Жеты Жаргы»</strong> (Культобе). В <strong>1710 г.</strong> курултай в Каракумах. А. И. Левшин сравнил его с Ликургом."
+        ]
+      }
+    ];
+
+    const DATES_DATA = [
+      { date: "2,6 млн – 12 тыс. до н.э.", event: "Палеолит (древнекаменный век)", detail: "Ранний (2,6 млн–140 тыс.), средний (140–40 тыс.), поздний (40–12 тыс. до н.э.)" },
+      { date: "100 тыс. – 12 тыс. до н.э.", event: "Ледниковый период", detail: "Окончание палеолита и вымирание мамонтов (12 тыс. до н.э.)" },
+      { date: "12 – 5 тыс. до н.э.", event: "Мезолит (среднекаменный век)", detail: "Изобретены лук, стрелы, бумеранг, появились микролиты (1–2 см)" },
+      { date: "5 – 3 тыс. до н.э.", event: "Неолит (новокаменный век)", detail: "Неолитическая революция, «эпоха глиняных горшков»" },
+      { date: "3700 – 3100 гг. до н.э.", event: "Ботайская культура (Энеолит)", detail: "Северный Казахстан, археолог В. Зайберт, первое одомашнивание лошади" },
+      { date: "XVIII – VIII вв. до н.э.", event: "Андроновская культура", detail: "Бронзовый век; Аркаим, Петровка, петроглифы Тамгалы" },
+      { date: "XII – VIII вв. до н.э.", event: "Бегазы-Дандыбаевская культура", detail: "Поздняя бронза, Центральный Казахстан, исследователь А. Х. Маргулан" },
+      { date: "VIII – VII вв. до н.э.", event: "Шиликтинский курган", detail: "Восточный Казахстан (Зайсан), 4303 золотых изделия" },
+      { date: "670 г. до н.э.", event: "Гибель сакского царя Ишпакая", detail: "В сражении против Ассирии" },
+      { date: "530 г. до н.э.", event: "Поход персидского царя Кира II против саков", detail: "Победа царицы массагетов Томирис" },
+      { date: "519 г. до н.э.", event: "Поход Дария I против саков-тиграхауда", detail: "Подвиг пастуха Ширака; описано в Бехистунской надписи" },
+      { date: "490 г. до н.э.", event: "Марафонская битва", detail: "Саки сражались на стороне персов против греков" },
+      { date: "330 г. до н.э.", event: "Поход Александра Македонского к Сырдарье", detail: "Построен город Александрия Эсхата; сопротивление Спитамена" },
+      { date: "V – IV вв. до н.э.", event: "Иссыкский и Бесшатырский курганы", detail: "Алматинская обл. / Жетысу, исследователь Кемаль Акишев" },
+      { date: "209 г. до н.э.", event: "Основание державы гуннов правителем Модэ", detail: "Войско 300 тыс., 24 тумена, титул шаньюй" },
+      { date: "165 г. до н.э.", event: "Распад гуннов на южных и северных", detail: "Северные гунны перекочевали на территорию Казахстана" },
+      { date: "357 г. (IV в. н.э.)", event: "Начало Великого переселения народов", detail: "Переселение гуннов из Казахстана в Восточную Европу (за Дунай)" },
+      { date: "434 – 453 гг.", event: "Правление Аттилы (Едиля) у гуннов", detail: "Прозван в Европе «Бичом божьим» (годы жизни: 400–453)" },
+      { date: "542 г.", event: "Первое упоминание этнонима «тюрк»", detail: "В китайских письменных источниках" },
+      { date: "552 г.", event: "Образование Тюркского каганата", detail: "Бумын разгромил жужаней (каган Анагуй) и получил титул Елхан" },
+      { date: "568 г.", event: "Обмен послами между тюрками и Византией", detail: "От тюрков — Маниах, от Византии — Земарх" },
+      { date: "603 г.", event: "Распад Тюркского каганата", detail: "Образование Западно-Тюркского (603–704) и Восточно-Тюркского (682–744) каганатов" },
+      { date: "704 – 756 гг.", event: "Тюргешский каганат", detail: "Основатель Учлик; расцвет при Сулу-кагане (715–738)" },
+      { date: "751 г.", event: "Атлахская битва", detail: "Победа арабов и карлуков над китайцами; китайцы навсегда покинули Семиречье" },
+      { date: "756 – 940 гг.", event: "Карлукский каганат", detail: "Столица Суяб, племя булак, титул правителя — ябгу" },
+      { date: "960 г.", event: "Объявление ислама гос. религией Караханидов", detail: "Сделал правитель Муса (основатель династии — Сатук Богра-хан)" },
+      { date: "965 г. и 985 г.", event: "Военные союзы огузов с Киевской Русью", detail: "965 г. — против хазар; 985 г. с князем Владимиром — против волжских булгар" },
+      { date: "1128 – 1212 гг.", event: "Каракитайское государство (кидани)", detail: "Основатель Елюй Даши, титул правителя — гурхан" },
+      { date: "1206 г.", event: "Провозглашение Тэмучина Чингисханом", detail: "Принятие свода законов «Великая Яса» на курултае" },
+      { date: "1218 – 1219 гг.", event: "Отрарская катастрофа и взятие Отрара", detail: "Начало монгольского завоевания Средней Азии и Казахстана" },
+      { date: "1227 – 1393 гг.", event: "Золотая Орда (Улус Джучи)", detail: "Основатель Бату; столицы Сарай-Бату и Сарай-Берке" },
+      { date: "1365 г.", event: "Батпакская битва", detail: "Сражение между Могулистаном и Тимуридами" },
+      { date: "1395 г.", event: "Решающий разгром Золотой Орды Амиром Тимуром", detail: "Уничтожение Золотой Орды и победа над Токтамышем" },
+      { date: "1428 – 1468 гг.", event: "Ханство Абулхаира («Улус узбеков»)", detail: "Столица Сыгнак; откочевка Керея и Жанибека в Жетысу" },
+      { date: "1511 – 1518 (1523) гг.", event: "Правление Касым-хана", detail: "Население 1 млн, войско 300 тыс., законы «Светлый путь Касым-хана»" },
+      { date: "1538 – 1580 гг.", event: "Правление Хакназар-хана", detail: "Объединение ханства, присоединение Ногайской орды, связи с Иваном Грозным" },
+      { date: "1598 – 1628 гг.", event: "Правление Есим-хана", detail: "Столица Туркестан, «Старые законы», «Катаганское побоище» (1627 г.)" },
+      { date: "1643 г.", event: "Орбулакская битва", detail: "600 воинов Салкам-Джангира против 50 тыс. джунгар + 20 тыс. воинов Жалантос-батыра" },
+      { date: "1680 – 1715 гг.", event: "Правление Тауке-хана («Золотой век»)", detail: "Законы «Жеты Жаргы», три бия (Толе, Казыбек, Айтеке), курултай в Каракумах (1710 г.)" }
+    ];
+
+    const QUESTIONS_DATA = [
+      { topic: "ancient", q: "Какие хронологические рамки охватывает Древний мир в истории Казахстана?", opts: ["2,6 млн до н.э. – V в. н.э.", "VI – XVII вв. н.э.", "3 млн – 1 тыс. до н.э.", "VII в. до н.э. – X в. н.э."], a: 0 },
+      { topic: "ancient", q: "Какие орудия были изобретены в эпоху мезолита (12–5 тыс. до н.э.) из-за вымирания мамонтов?", opts: ["Лук, стрелы, бумеранг и микролиты", "Гончарный круг и соха", "Бронзовый плуг и колесница", "Железный меч и стремена"], a: 0 },
+      { topic: "ancient", q: "В чём заключается главная суть «неолитической революции»?", opts: ["Переход от присваивающего хозяйства к производящему", "Освоение выплавки железа", "Появление первых государств", "Изобретение письменности"], a: 0 },
+      { topic: "ancient", q: "Какой первый металл начал использовать человек в эпоху энеолита?", opts: ["Медь", "Олово", "Бронза", "Железо"], a: 0 },
+      { topic: "ancient", q: "Кто из археологов открыл и исследовал Ботайскую культуру?", opts: ["Виктор Зайберт", "Алкей Маргулан", "Кемаль Акишев", "Зейнолла Самашев"], a: 0 },
+      { topic: "ancient", q: "Какое главное достижение принадлежит носителям Ботайской культуры?", opts: ["Впервые в мире одомашнили лошадь", "Изобрели гончарный круг", "Построили мавзолеи-пирамиды", "Создали руническую письменность"], a: 0 },
+      { topic: "ancient", q: "Кто из учёных открыл Бегазы-Дандыбаевскую культуру и исследовал эпоху бронзы в Казахстане?", opts: ["Алкей Маргулан", "Кемаль Акишев", "Виктор Зайберт", "Сергей Черников"], a: 0 },
+      { topic: "ancient", q: "Какое укреплённое поселение андроновской культуры называют «Страной городов»?", opts: ["Аркаим", "Чирик-Рабат", "Битянь", "Янгикент"], a: 0 },
+      { topic: "ancient", q: "Какой погребальный обряд был характерен для Бегазы-Дандыбаевской культуры (в отличие от андроновской)?", opts: ["Вытянутое положение умершего и каменные мавзолеи знати", "Скорченная поза на левом боку", "Захоронение в деревянных колодах в вечной мерзлоте", "Курганы с каменными «усами» на восток"], a: 0 },
+      { topic: "ancient", q: "Как древнеперсидские источники (Бехистунская надпись) переводили этноним «саки»?", opts: ["Могучие мужи", "Азиатские скифы", "Туры на быстрых конях", "Заморские кочевники"], a: 0 },
+      { topic: "ancient", q: "Где обитали саки-тиграхауда («носящие остроконечные шапки»)?", opts: ["Жетысу и Тянь-Шань", "Приаралье", "Междуречье Волги и Урала", "Восточный Казахстан и Алтай"], a: 0 },
+      { topic: "ancient", q: "Какой цвет одежды соответствовал сословию воинов в сакском обществе?", opts: ["Красный", "Белый", "Жёлтый или синий", "Чёрный"], a: 0 },
+      { topic: "ancient", q: "В каком году произошёл поход персидского царя Кира II против массагетов во главе с царицей Томирис?", opts: ["530 г. до н.э.", "519 г. до н.э.", "490 г. до н.э.", "330 г. до н.э."], a: 0 },
+      { topic: "ancient", q: "Кто совершил подвиг, заведя войско персидского царя Дария I в безводную пустыню в 519 г. до н.э.?", opts: ["Пастух Ширак", "Вождь Спитамен", "Царь Ишпакай", "Учёный Анахарсис"], a: 0 },
+      { topic: "ancient", q: "В каком кургане в 1969–1970 гг. Кемаль Акишев обнаружил «Золотого человека» и серебряную чашу с 26 знаками?", opts: ["Иссыкский курган", "Берельский курган", "Бесшатырский курган", "Курган Бесоба"], a: 0 },
+      { topic: "ancient", q: "Какая особенность отличает Берельский курган №11 (IV–III вв. до н.э.)?", opts: ["Вечная мерзлота сохранила мумию вождя и 13 рыжих коней", "Найдено 31 царское захоронение из тянь-шаньской ели", "Две дугообразные каменные гряды ориентированы на восток", "Это женский курган сарматских жриц"], a: 0 },
+      { topic: "ancient", q: "Как назывался титул правителя уйсуней, чья столица Чигучен находилась на берегу Иссык-Куля?", opts: ["Гуньмо (кунби)", "Шаньюй", "Гурхан", "Ябгу"], a: 0 },
+      { topic: "ancient", q: "В каком году правитель Модэ основал державу гуннов?", opts: ["209 г. до н.э.", "165 г. до н.э.", "357 г. н.э.", "434 г. н.э."], a: 0 },
+      { topic: "ancient", q: "Как называлась столица государства Кангюев (Кангов), располагавшегося вдоль Сырдарьи?", opts: ["Битянь", "Чигучен", "Суяб", "Имакия"], a: 0 },
+      { topic: "medieval", q: "Кто основал Тюркский каганат в 552 году, разгромив жужаней?", opts: ["Бумын-каган", "Мукан-каган", "Тардуш-каган", "Ельтерис-каган"], a: 0 },
+      { topic: "medieval", q: "Какой город был столицей Тюркского, Западно-Тюркского, Тюргешского и Карлукского каганатов?", opts: ["Суяб", "Баласагун", "Янгикент", "Сыгнак"], a: 0 },
+      { topic: "medieval", q: "Как называлось государство десяти стрел (десяти племён дулу и нушеби) в Западно-Тюркском каганате?", opts: ["Он ок будун", "Дешт-и-Кыпчак", "Улус узбеков", "Мангытский юрт"], a: 0 },
+      { topic: "medieval", q: "Какого тюргешского кагана (715–738 гг.) арабы прозвали «бодливым» за упорное сопротивление?", opts: ["Сулу-кагана", "Учлик-кагана", "Тон-ябгу", "Бильге-кагана"], a: 0 },
+      { topic: "medieval", q: "Каков главный исторический итог Атлахской битвы 751 года?", opts: ["Китайцы навсегда покинули Семиречье", "Монголы захватили Отрар", "Караханиды разгромили карлуков", "Тимур уничтожил Золотую Орду"], a: 0 },
+      { topic: "medieval", q: "Как называлась столица Огузского государства на Сырдарье?", opts: ["Янгикент", "Имакия", "Алмалык", "Сарайчик"], a: 0 },
+      { topic: "medieval", q: "В каком году правитель Караханидов Муса объявил ислам государственной религией?", opts: ["960 г.", "942 г.", "1128 г.", "1312 г."], a: 0 },
+      { topic: "medieval", q: "Какой титул носил правитель Каракитайского государства (киданей)?", opts: ["Гурхан", "Елхан", "Шаньюй", "Беклербек"], a: 0 },
+      { topic: "medieval", q: "Как назывались столицы восточного и западного крыла кыпчаков?", opts: ["Сыгнак и Сарайчик", "Баласагун и Самарканд", "Суяб и Минбулак", "Сарай-Бату и Сарай-Берке"], a: 0 },
+      { topic: "medieval", q: "В каком году Тэмучин был провозглашён единым ханом Монголии (Чингисханом) и принята «Великая Яса»?", opts: ["1206 г.", "1218 г.", "1227 г.", "1236 г."], a: 0 },
+      { topic: "medieval", q: "В состав какого монгольского улуса вошла почти вся территория Казахстана (кроме Семиречья)?", opts: ["Улус Джучи", "Улус Чагатая", "Улус Угедея", "Улус Толе"], a: 0 },
+      { topic: "medieval", q: "Кто из ханов Золотой Орды первым принял ислам и заключил союз с египетским султаном Бейбарсом?", opts: ["Берке-хан", "Бату-хан", "Узбек-хан", "Токтамыш"], a: 0 },
+      { topic: "medieval", q: "В каком году Амир Тимур нанёс решающее поражение Золотой Орде, положив конец её могуществу?", opts: ["1395 г.", "1365 г.", "1370 г.", "1405 г."], a: 0 },
+      { topic: "medieval", q: "Какое государство XIV – начала XV в. со столицей в Сыгнаке стало предшественником Казахского ханства?", opts: ["Ак Орда", "Могулистан", "Сибирское ханство", "Ногайская Орда"], a: 0 },
+      { topic: "medieval", q: "Кто является автором труда «Тарих-и-Рашиди», содержащего сведения об истории Могулистана и образовании Казахского ханства?", opts: ["Мухаммед Хайдар Дулати", "Махмуд Кашгари", "Аль-Идриси", "Алексей Левшин"], a: 0 },
+      { topic: "medieval", q: "Какой хан правил Казахским ханством в 1511–1518 (1523) гг., при нём население достигло 1 млн человек и был принят закон «Светлый путь»?", opts: ["Касым-хан", "Хакназар-хан", "Тауекель-хан", "Есим-хан"], a: 0 },
+      { topic: "medieval", q: "Кого из казахских ханов называли «ханом казахов и ногаев» за присоединение Ногайской Орды?", opts: ["Хакназар-хана", "Шигай-хана", "Джангир-хана", "Тауке-хана"], a: 0 },
+      { topic: "medieval", q: "Какой казахский хан в 1594 году отправил послов в Московское государство для закупки порохового огнестрельного оружия?", opts: ["Тауекель-хан", "Касым-хан", "Есим-хан", "Тауке-хан"], a: 0 },
+      { topic: "medieval", q: "Какой хан сделал столицей Казахского ханства Туркестан и подавил мятеж Турсын-хана («Катаганское побоище», 1627 г.)?", opts: ["Есим-хан", "Хакназар-хан", "Джангир-хан", "Тауке-хан"], a: 0 },
+      { topic: "medieval", q: "В каком году произошла Орбулакская битва, где 600 воинов Салкам-Джангира противостояли 50-тысячному войску джунгар?", opts: ["1643 г.", "1627 г.", "1710 г.", "1598 г."], a: 0 },
+      { topic: "medieval", q: "Какой свод законов был принят при Тауке-хане в местности Культобе при участии Толе-би, Казыбек-би и Айтеке-би?", opts: ["Жеты Жаргы («Семь уложений»)", "Светлый путь Касым-хана", "Старые законы Есим-хана", "Великая Яса"], a: 0 }
+    ];
+
+    // --- TABS ---
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // --- THEORY ---
+    let currentPeriod = "all";
+    const theoryGrid = document.getElementById("theoryGrid");
+    const theoryStats = document.getElementById("theoryStats");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderTheory() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = THEORY_DATA.filter(item => {
+        const matchPeriod = currentPeriod === "all" || item.period === currentPeriod;
+        if (!matchPeriod) return false;
+        if (!q) return true;
+        return (item.title + " " + item.time + " " + item.points.join(" ")).toLowerCase().includes(q);
+      });
+
+      theoryStats.textContent = `Показано тем: ${filtered.length} из ${THEORY_DATA.length}`;
+      theoryGrid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge ${item.period}">${item.periodName}</span>
+            <span class="card-time">${item.time}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <ul>${item.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("#periodFilters .pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#periodFilters .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentPeriod = pill.dataset.period;
+        renderTheory();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTheory);
+    renderTheory();
+
+    // --- FLASHCARDS ---
+    let deck = [...DATES_DATA];
+    let cardIdx = 0;
+    let flipped = false;
+    let knownSet = new Set(JSON.parse(localStorage.getItem("ent_known_dates") || "[]"));
+
+    function renderCard() {
+      const item = deck[cardIdx];
+      document.getElementById("flashCounter").textContent = `Карточка ${cardIdx + 1} из ${deck.length}`;
+      document.getElementById("flashLearned").textContent = `Изучено: ${knownSet.size} / ${DATES_DATA.length}`;
+      if (!flipped) {
+        document.getElementById("flashSideLabel").textContent = "ДАТА / ПЕРИОД (нажми, чтобы открыть событие)";
+        document.getElementById("flashMain").textContent = item.date;
+        document.getElementById("flashSub").textContent = knownSet.has(item.date) ? "Статус: изучено ✓" : "Статус: на изучении";
+      } else {
+        document.getElementById("flashSideLabel").textContent = "СОБЫТИЕ";
+        document.getElementById("flashMain").textContent = item.event;
+        document.getElementById("flashSub").textContent = item.detail;
+      }
+    }
+
+    document.getElementById("flashcard").addEventListener("click", () => { flipped = !flipped; renderCard(); });
+    document.getElementById("prevCard").addEventListener("click", () => { cardIdx = (cardIdx - 1 + deck.length) % deck.length; flipped = false; renderCard(); });
+    document.getElementById("nextCard").addEventListener("click", () => { cardIdx = (cardIdx + 1) % deck.length; flipped = false; renderCard(); });
+    document.getElementById("markKnown").addEventListener("click", () => {
+      knownSet.add(deck[cardIdx].date);
+      localStorage.setItem("ent_known_dates", JSON.stringify([...knownSet]));
+      cardIdx = (cardIdx + 1) % deck.length; flipped = false; renderCard();
+    });
+    document.getElementById("markRepeat").addEventListener("click", () => {
+      knownSet.delete(deck[cardIdx].date);
+      localStorage.setItem("ent_known_dates", JSON.stringify([...knownSet]));
+      cardIdx = (cardIdx + 1) % deck.length; flipped = false; renderCard();
+    });
+    document.getElementById("shuffleCards").addEventListener("click", () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      cardIdx = 0; flipped = false; renderCard();
+    });
+    renderCard();
+
+    // --- QUIZ & TEACHER REPORT ---
+    let quizQuestions = [];
+    let qIndex = 0;
+    let userAnswers = [];
+    let quizMode = "exam";
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      const topic = document.getElementById("quizTopic").value;
+      const count = parseInt(document.getElementById("quizCount").value, 10);
+      quizMode = document.getElementById("quizMode").value;
+
+      let pool = QUESTIONS_DATA.filter(item => topic === "all" || item.topic === topic);
+      pool = shuffle(pool).slice(0, Math.min(count, pool.length));
+
+      quizQuestions = pool.map(item => {
+        const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.a }));
+        const mixedOpts = shuffle(indexedOpts);
+        return {
+          topic: item.topic,
+          q: item.q,
+          opts: mixedOpts.map(o => o.text),
+          correctIdx: mixedOpts.findIndex(o => o.isCorrect)
+        };
+      });
+
+      qIndex = 0;
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      secondsElapsed = 0;
+
+      document.getElementById("quizSetup").style.display = "none";
+      document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quizActive").style.display = "block";
+
+      clearInterval(timerInterval);
+      document.getElementById("qTimer").textContent = "00:00";
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById("qTimer").textContent = formatTime(secondsElapsed);
+      }, 1000);
+
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      const cur = quizQuestions[qIndex];
+      const total = quizQuestions.length;
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("qProgressText").textContent = `Вопрос ${qIndex + 1} / ${total}`;
+      document.getElementById("qTopicTag").textContent = cur.topic === "ancient" ? "Древний мир" : "Средневековье";
+      document.getElementById("qProgressFill").style.width = `${((qIndex + 1) / total) * 100}%`;
+      document.getElementById("qText").textContent = cur.q;
+
+      const optionsBox = document.getElementById("qOptions");
+      const nextBtn = document.getElementById("nextQBtn");
+      nextBtn.textContent = qIndex === total - 1 ? "Завершить тест" : "Следующий вопрос →";
+      nextBtn.disabled = userAnswers[qIndex] === null;
+
+      optionsBox.innerHTML = cur.opts.map((opt, idx) => {
+        let cls = "opt-btn";
+        const chosen = userAnswers[qIndex];
+        if (chosen !== null) {
+          if (quizMode === "instant") {
+            if (idx === cur.correctIdx) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          } else if (idx === chosen) {
+            cls += " selected";
+          }
+        }
+        const disabled = quizMode === "instant" && chosen !== null ? "disabled" : "";
+        return `<button class="${cls}" data-idx="${idx}" ${disabled}><span class="opt-letter">${letters[idx]}.</span><span>${opt}</span></button>`;
+      }).join("");
+
+      optionsBox.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          userAnswers[qIndex] = parseInt(btn.dataset.idx, 10);
+          renderQuestion();
+        });
+      });
+    }
+
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      if (qIndex < quizQuestions.length - 1) { qIndex++; renderQuestion(); }
+      else { finishQuiz(); }
+    });
+
+    document.getElementById("quitQuizBtn").addEventListener("click", finishQuiz);
+
+    async function sendResultToTeacher(payload) {
+      const statusEl = document.getElementById("sendStatus");
+      try {
+        await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.className = "send-status ok";
+        statusEl.textContent = "✓ Результат отправлен учителю";
+      } catch (err) {
+        statusEl.className = "send-status err";
+        statusEl.textContent = "⚠ Ошибка сети при отправке отчёта";
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById("quizActive").style.display = "none";
+      const resBox = document.getElementById("quizResult");
+      resBox.style.display = "block";
+
+      let correctCount = 0;
+      const mistakes = [];
+
+      quizQuestions.forEach((q, i) => {
+        if (userAnswers[i] === q.correctIdx) {
+          correctCount++;
+        } else {
+          mistakes.push(q.q);
+        }
+      });
+
+      const total = quizQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const timeStr = formatTime(secondsElapsed);
+      const topicSelect = document.getElementById("quizTopic");
+      const topicLabel = topicSelect.options[topicSelect.selectedIndex].text;
+
+      resBox.innerHTML = `
+        <div class="result-score">
+          <div style="color: var(--muted); font-weight: 600;">${currentStudent.name} (${currentStudent.grade}) • Время: ${timeStr}</div>
+          <div class="score-num">${correctCount} / ${total} (${pct}%)</div>
+          <div><span class="send-status sending" id="sendStatus">Отправка результата учителю...</span></div>
+          <div style="margin-top: 16px;">
+            <button class="btn btn-primary" id="restartQuizBtn">Пройти заново</button>
+          </div>
+        </div>
+        <div class="review-list">
+          ${quizQuestions.map((q, i) => {
+            const u = userAnswers[i];
+            const isOk = u === q.correctIdx;
+            const userText = u !== null ? q.opts[u] : "Нет ответа";
+            return `
+              <div class="review-item ${isOk ? "ok" : "bad"}">
+                <div style="font-weight: 700; margin-bottom: 4px;">${i + 1}. ${q.q}</div>
+                <div style="color: ${isOk ? "var(--success)" : "var(--danger)"};">Ваш ответ: ${userText}</div>
+                ${!isOk ? `<div style="color: var(--success); margin-top: 2px;">Правильный ответ: ${q.opts[q.correctIdx]}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      document.getElementById("restartQuizBtn").addEventListener("click", () => {
+        resBox.style.display = "none";
+        document.getElementById("quizSetup").style.display = "block";
+      });
+
+      sendResultToTeacher({
+        name: currentStudent.name,
+        studentClass: currentStudent.grade,
+        class: currentStudent.grade,
+        topic: topicLabel,
+        score: correctCount,
+        total: total,
+        percent: pct,
+        time: timeStr,
+        mistakes: mistakes.slice(0, 10)
+      });
+    }
+  </script>
+</body>
+</html>
